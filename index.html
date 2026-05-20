@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Advanced AI-Powered Insurance Recommendation Assistant featuring tailored plan recommendations, coverage explanation, FAQ handling, and plan comparison.">
+  <title>Insurance Recommendation System</title>
+  <!-- Google Fonts for Modern Typographic Hierarchy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Core Application Stylesheet -->
+  <link rel="stylesheet" href="app.css">
+  <!-- Specialized Printable Report Stylesheet -->
+  <link rel="stylesheet" href="report.css" media="print">
+</head>
+<body class="light-theme">
+
+  <!-- ==================== SPLIT-SCREEN LOGIN SECTION ==================== -->
+  <div id="login-container" class="login-split-layout">
+    <!-- Left Column: Trust Panel & Product Info -->
+    <div class="login-trust-panel">
+      <div class="trust-panel-content">
+        <div class="brand-badge">
+          <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v8"/>
+            <path d="M8 12h8"/>
+          </svg>
+          <span>Advisory</span>
+        </div>
+        
+        <h2 class="trust-title">Intelligent Underwriting & Insurance Recommendations</h2>
+        <p class="trust-description">Empowering individuals with transparent policy evaluations, side-by-side comparison matrices, and real-time claim settlement ratio analytics.</p>
+        
+        <div class="advisory-animation-container">
+          <div class="animation-wrapper">
+            <!-- Radar pulsing waves -->
+            <div class="radar-wave wave-1"></div>
+            <div class="radar-wave wave-2"></div>
+            <div class="radar-wave wave-3"></div>
+            
+            <!-- Central Glowing Shield Shield -->
+            <div class="central-shield-wrapper">
+              <svg class="central-shield-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path class="shield-check" d="m9 12 2 2 4-4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            
+            <!-- Orbiting Insurance Nodes -->
+            <div class="orbiting-node health-node">
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+              <span class="node-label">Health Shield</span>
+            </div>
+            
+            <div class="orbiting-node life-node">
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+              </svg>
+              <span class="node-label">Legacy Life</span>
+            </div>
+            
+            <div class="orbiting-node vehicle-node">
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13" rx="2" ry="2"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <span class="node-label">Asset Protection</span>
+            </div>
+
+            <!-- Glowing decorative particle dots -->
+            <div class="particle-dot p1"></div>
+            <div class="particle-dot p2"></div>
+            <div class="particle-dot p3"></div>
+            <div class="particle-dot p4"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Login / Reset Card -->
+    <div class="login-form-panel">
+      <!-- Standard Login Box -->
+      <div id="login-box" class="login-card-v2">
+        <div class="login-card-header">
+          <div class="brand-badge-light">
+            <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v8"/>
+              <path d="M8 12h8"/>
+            </svg>
+            <span>Advisory</span>
+          </div>
+          <h1 class="login-title">Secure Portal Sign In</h1>
+          <p class="login-subtitle">Enter your corporate email and password credentials to access advisory databases.</p>
+        </div>
+
+        <form id="login-form" class="login-form-element" onsubmit="return false;">
+          <div class="form-group">
+            <label for="login-username" class="form-label">Email Address</label>
+            <div class="input-icon-wrapper">
+              <input type="email" id="login-username" class="form-input" placeholder="admin@advisory.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="login-password" class="form-label">Password</label>
+              <button type="button" id="btn-forgot-password-link" class="btn-text-link">Forgot Password?</button>
+            </div>
+            <div class="input-icon-wrapper">
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+              <button type="button" id="btn-toggle-password" class="btn-password-eye">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-svg">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error-message" class="error-banner hidden">
+            Invalid corporate email or password. Please try again.
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full glow">
+            Sign In to System
+          </button>
+
+          <div class="auth-navigation-row" style="text-align:center; margin-top:24px; font-size:13.5px; color: var(--text-secondary);">
+            <span>Don't have an advisory account?</span>
+            <button type="button" id="btn-show-register-link" class="btn-text-link" style="margin-left:4px; font-weight:600;">Register Now</button>
+          </div>
+        </form>
+
+        <div class="login-card-footer">
+          <p class="copyright-text">&copy; 2026. Under IRDAI Guidelines.</p>
+        </div>
+      </div>
+
+      <!-- Register/Sign Up Box -->
+      <div id="register-box" class="login-card-v2 hidden">
+        <div class="login-card-header">
+          <div class="brand-badge-light">
+            <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v8"/>
+              <path d="M8 12h8"/>
+            </svg>
+            <span>Advisory</span>
+          </div>
+          <h1 class="login-title">Create Advisory Account</h1>
+          <p class="login-subtitle">Register a new client profile to customize policy underwriting matrices.</p>
+        </div>
+
+        <form id="register-form" class="login-form-element" onsubmit="return false;">
+          <div class="form-group">
+            <label for="register-fullname" class="form-label">Full Name</label>
+            <div class="input-icon-wrapper">
+              <input type="text" id="register-fullname" class="form-input" placeholder="Rajesh Kumar" required autocomplete="name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-email" class="form-label">Email Address</label>
+            <div class="input-icon-wrapper">
+              <input type="email" id="register-email" class="form-input" placeholder="client@advisory.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password" class="form-label">Password</label>
+            <div class="input-icon-wrapper">
+              <input type="password" id="register-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+              <button type="button" id="btn-toggle-register-password" class="btn-password-eye">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-svg">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-confirm-password" class="form-label">Confirm Password</label>
+            <div class="input-icon-wrapper">
+              <input type="password" id="register-confirm-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+              <button type="button" id="btn-toggle-register-confirm-password" class="btn-password-eye">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-svg">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin: 18px 0;">
+            <label class="checklist-item-row" style="cursor: pointer; display: flex; align-items: flex-start; gap: 8px;">
+              <input type="checkbox" id="register-terms-checkbox" required style="margin-top: 3px;">
+              <span class="chk-label-text" style="font-size: 12px; color: var(--text-secondary); font-weight: normal; line-height: 1.4;">
+                I consent to the processing of medical record analytics in alignment with IRDAI guidelines.
+              </span>
+            </label>
+          </div>
+
+          <div id="register-error-message" class="error-banner hidden">
+            Registration parameters are invalid. Please check fields.
+          </div>
+
+          <div id="register-success-message" class="success-banner hidden">
+            Account created successfully! Directing you to Sign In...
+          </div>
+
+          <button type="submit" id="btn-register-submit" class="btn btn-primary btn-full glow">
+            Register Account
+          </button>
+
+          <button type="button" id="btn-register-back" class="btn btn-secondary btn-full" style="margin-top: 12px;">
+            Back to Sign In
+          </button>
+        </form>
+
+        <div class="login-card-footer" style="margin-top: 24px;">
+          <p class="copyright-text">&copy; 2026. Under IRDAI Guidelines.</p>
+        </div>
+      </div>
+
+
+      <!-- Forgot Password Box -->
+      <div id="forgot-password-box" class="login-card-v2 hidden">
+        <div class="login-card-header">
+          <div class="brand-badge-light">
+            <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v8"/>
+              <path d="M8 12h8"/>
+            </svg>
+            <span>Advisory</span>
+          </div>
+          <h1 class="login-title">Reset Your Password</h1>
+          <p class="login-subtitle">Provide your registered email address. We will transmit a secure reset link to verify your identity.</p>
+        </div>
+
+        <form id="forgot-password-form" class="login-form-element" onsubmit="return false;">
+          <div class="form-group">
+            <label for="forgot-email" class="form-label">Email Address</label>
+            <div class="input-icon-wrapper">
+              <input type="email" id="forgot-email" class="form-input" placeholder="Enter email address" required>
+            </div>
+          </div>
+
+          <div id="forgot-success-banner" class="success-banner hidden">
+            A secure reset link has been dispatched to your email. Please check your inbox within 15 minutes.
+          </div>
+
+          <div id="forgot-loading-spinner" class="spinner-wrapper hidden">
+            <div class="dual-ring-spinner"></div>
+            <span class="spinner-text">Transmitting security credentials...</span>
+          </div>
+
+          <button type="submit" id="btn-forgot-submit" class="btn btn-primary btn-full">
+            Request Reset Link
+          </button>
+
+          <button type="button" id="btn-forgot-back" class="btn btn-secondary btn-full" style="margin-top: 10px;">
+            Back to Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE SECTION ==================== -->
+  <div id="app-container" class="app-layout hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <svg class="brand-logo-svg small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v8"/>
+          <path d="M8 12h8"/>
+        </svg>
+        <span class="sidebar-brand-name"></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <button id="nav-dashboard" class="nav-item active" data-tab="tab-dashboard">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="9"/>
+                <rect x="14" y="3" width="7" height="5"/>
+                <rect x="14" y="12" width="7" height="9"/>
+                <rect x="3" y="16" width="7" height="5"/>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-profile" class="nav-item" data-tab="tab-profile">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="17" y1="11" x2="23" y2="11"/>
+              </svg>
+              <span>User Profiling</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-recommendations" class="nav-item" data-tab="tab-recommendations">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Recommendations</span>
+              <span id="badge-rec-count" class="tab-badge hidden">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-compare" class="nav-item" data-tab="tab-compare">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span>Compare Plans</span>
+              <span id="badge-compare-count" class="tab-badge hidden">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-faq" class="nav-item" data-tab="tab-faq">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>FAQ Assistant</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-report" class="nav-item" data-tab="tab-report">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span>Export Report</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer (User Info & Sign Out) -->
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="avatar-letter">U</div>
+          <div class="user-meta">
+            <span id="sidebar-user-welcome" class="user-meta-name">Welcome, Guest User</span>
+            <span class="user-meta-role">Secure Session</span>
+          </div>
+        </div>
+        <button id="btn-sign-out" class="btn btn-outline btn-full btn-sm">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content">
+      <!-- Top Action Bar / Header -->
+      <header class="content-header">
+        <div class="header-text-container">
+          <h2 id="current-tab-title" class="current-view-title">Dashboard Overview</h2>
+          <p id="current-tab-subtitle" class="current-view-subtitle">Monitor recommendation state, configure profiles, and run plan queries.</p>
+        </div>
+        <div class="header-actions">
+          <span id="quick-profile-state" class="badge badge-error">Profile Incomplete</span>
+          <span class="header-date" id="live-calendar-date">May 20, 2026</span>
+        </div>
+      </header>
+
+      <!-- Dynamic Tab Content Panels -->
+      <div class="view-panel-container">
+
+        <!-- ==================== OVERVIEW DASHBOARD PANEL ==================== -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <!-- Overview Cards Grid (Configured as Clickable Action Buttons) -->
+          <div class="dashboard-grid-row">
+            <button id="dash-profile-btn" class="stat-card stat-card-btn" aria-label="Go to User Profiling tab">
+              <div class="stat-icon-wrapper blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="8.5" cy="7" r="4"/>
+                </svg>
+              </div>
+              <div class="stat-text-container">
+                <span class="stat-label">User Profile Status</span>
+                <span id="dash-profile-status" class="stat-value text-error">Incomplete</span>
+              </div>
+            </button>
+
+            <button id="dash-recs-btn" class="stat-card stat-card-btn" aria-label="Go to Recommendations tab">
+              <div class="stat-icon-wrapper green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div class="stat-text-container">
+                <span class="stat-label">Recommendations Found</span>
+                <span id="dash-recs-count" class="stat-value">0 Plans</span>
+              </div>
+            </button>
+
+            <button id="dash-compare-btn" class="stat-card stat-card-btn" aria-label="Go to Compare Plans tab">
+              <div class="stat-icon-wrapper gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <div class="stat-text-container">
+                <span class="stat-label">Shortlisted for Compare</span>
+                <span id="dash-compare-count" class="stat-value">0 Plans</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Welcoming Dash Block -->
+          <div class="welcome-box">
+            <div class="welcome-graphics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="decor-main-svg">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m9.09 9 1-1a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="welcome-content">
+              <h3>Underwriting & Advisory Assistant</h3>
+              <p>This secure dashboard uses advanced demographics, specific motor details, occupational risks, and past medical history summaries to filter and suggest ideal Indian policies. Complete the user profile to receive calculations in Indian Rupees (₹).</p>
+              <button id="btn-welcome-start" class="btn btn-primary btn-sm glow">Start User Profiling</button>
+            </div>
+          </div>
+
+          <!-- Feature Cards / Quick Overview -->
+          <div class="dashboard-flex-row">
+            <div class="content-block info-card">
+              <h4>Advisory Framework</h4>
+              <div class="info-list">
+                <div class="info-item">
+                  <div class="bullet-point"></div>
+                  <div>
+                    <strong>Comprehensive Profiling:</strong> Evaluates health report categories, vehicle RTO values, and life insurance smoker parameters.
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="bullet-point"></div>
+                  <div>
+                    <strong>Actual Indian Market:</strong> Curates real-world policies (HDFC Ergo, Star Health, LIC, Tata AIG) rated in Rupees (₹).
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="bullet-point"></div>
+                  <div>
+                    <strong>Dynamic Underwriting:</strong> Adjusts premium match indices dynamically based on historical medical reports and profiles.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-block checklist-card">
+              <h4>Advisory Checklist</h4>
+              <div class="checklist-items">
+                <label class="checklist-item-row">
+                  <input type="checkbox" id="chk-step-auth" checked disabled>
+                  <span class="chk-label-text done">Securely authenticate into the system</span>
+                </label>
+                <label class="checklist-item-row">
+                  <input type="checkbox" id="chk-step-profile" disabled>
+                  <span class="chk-label-text" id="chk-label-profile">Configure user profile questionnaire (Pending)</span>
+                </label>
+                <label class="checklist-item-row">
+                  <input type="checkbox" id="chk-step-match" disabled>
+                  <span class="chk-label-text" id="chk-label-match">Review dynamic policy recommendations</span>
+                </label>
+                <label class="checklist-item-row">
+                  <input type="checkbox" id="chk-step-compare" disabled>
+                  <span class="chk-label-text" id="chk-label-compare">Perform side-by-side plan comparisons</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== USER PROFILING FORM PANEL ==================== -->
+        <section id="tab-profile" class="tab-panel">
+          <div class="profile-layout-container">
+            <!-- Form Progress Steps Tracker -->
+            <div class="steps-progress-bar-wrapper">
+              <ul class="steps-progress-bar">
+                <li class="step-indicator active" id="step-ind-1">
+                  <div class="step-num">1</div>
+                  <span class="step-label">Demographics</span>
+                </li>
+                <li class="step-indicator" id="step-ind-2">
+                  <div class="step-num">2</div>
+                  <span class="step-label">Financials & Life</span>
+                </li>
+                <li class="step-indicator" id="step-ind-3">
+                  <div class="step-num">3</div>
+                  <span class="step-label">Health & Vehicle</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Profile Form Content -->
+            <form id="profiler-form" class="profiler-form-element" onsubmit="return false;" autocomplete="off" novalidate>
+              
+              <!-- STEP 1: DEMOGRAPHICS & INTERESTS -->
+              <div class="form-step-container active" id="form-step-1">
+                <h3 class="step-heading">Step 1: Demographics & Core Interests</h3>
+                <p class="step-description">Provide base details and select insurance categories to optimize search results.</p>
+                
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="prof-fullname" class="form-label">Full Name</label>
+                    <input type="text" id="prof-fullname" class="form-input" placeholder="e.g. Rajesh Kumar" required>
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="prof-age" class="form-label">Age (Years)</label>
+                    <input type="number" id="prof-age" class="form-input" placeholder="e.g. 30" min="18" max="100" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="prof-gender" class="form-label">Gender</label>
+                    <select id="prof-gender" class="form-input" required>
+                      <option value="">Select Gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="prof-dependents" class="form-label">Number of Dependents</label>
+                    <input type="number" id="prof-dependents" class="form-input" placeholder="e.g. 2" min="0" max="10" required>
+                  </div>
+                </div>
+
+                <!-- Plan Interests checklist -->
+                <div class="form-group" style="margin-top: 10px;">
+                  <label class="form-label">Select Insurance Plans You Are Interested In</label>
+                  <div class="interests-checkbox-grid">
+                    <label class="checkbox-card-wrapper">
+                      <input type="checkbox" id="interest-health" autocomplete="off">
+                      <div class="checkbox-card-content">
+                        <strong>Health Insurance</strong>
+                        <span>Hospitalization & Illness covers</span>
+                      </div>
+                    </label>
+                    <label class="checkbox-card-wrapper">
+                      <input type="checkbox" id="interest-life" autocomplete="off">
+                      <div class="checkbox-card-content">
+                        <strong>Life Insurance</strong>
+                        <span>Term plans & Family legacy</span>
+                      </div>
+                    </label>
+                    <label class="checkbox-card-wrapper">
+                      <input type="checkbox" id="interest-vehicle" autocomplete="off">
+                      <div class="checkbox-card-content">
+                        <strong>Vehicle Insurance</strong>
+                        <span>Car / Motorcycle coverages</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="button" class="btn btn-primary btn-next" data-next="2">Next Step</button>
+                </div>
+              </div>
+
+              <!-- STEP 2: FINANCIALS & LIFE INSURANCE PARAMETERS -->
+              <div class="form-step-container" id="form-step-2">
+                <h3 class="step-heading">Step 2: Financials & Basic Life Details</h3>
+                <p class="step-description">Detail annual earnings, budget ranges, and key variables essential for term life policies.</p>
+
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="prof-income" class="form-label">Annual Income (₹ per Annum)</label>
+                    <input type="number" id="prof-income" class="form-input" placeholder="e.g. 800000" min="100000" required>
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="prof-financial-goal" class="form-label">Primary Advisory Focus</label>
+                    <select id="prof-financial-goal" class="form-input" required>
+                      <option value="">Select Protection Focus</option>
+                      <option value="health-shield">Comprehensive Medical Shielding</option>
+                      <option value="wealth-transfer">Secure Wealth Transfer (Term Life)</option>
+                      <option value="asset-safety">Asset Coverage & Liability Waiver</option>
+                      <option value="balanced">Balanced Multi-Risk Coverage</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Premium Slider in INR with Synced Manual Input -->
+                <div class="form-group">
+                  <div class="slider-header-budget">
+                    <label for="prof-budget" class="form-label">Max Target Monthly Budget Premium (₹)</label>
+                    <div class="budget-input-wrapper">
+                      <span class="currency-symbol">₹</span>
+                      <input type="number" id="prof-budget-manual" class="form-input budget-manual-input" min="300" max="100000" step="100" value="5000">
+                    </div>
+                  </div>
+                  <input type="range" id="prof-budget" class="form-slider" min="300" max="100000" step="100" value="5000">
+                  <div class="slider-labels">
+                    <span>₹300</span>
+                    <span>₹50,000</span>
+                    <span>₹1,00,000</span>
+                  </div>
+                </div>
+
+                <!-- Life Insurance Profiler Fields Block -->
+                <div class="form-inner-section-card">
+                  <h4 class="form-inner-title">Basic Term Life Insurance Profiling</h4>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="prof-smoker" class="form-label">Tobacco / Smoker Status</label>
+                      <select id="prof-smoker" class="form-input">
+                        <option value="no">Non-Tobacco User (Special rates apply)</option>
+                        <option value="yes">Tobacco User (Standard premium rates)</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="prof-occupation" class="form-label">Occupation Classification</label>
+                      <select id="prof-occupation" class="form-input">
+                        <option value="salaried">Salaried (Corporate Employee)</option>
+                        <option value="self-employed">Self-Employed Professional (Doctor/CA/Tech)</option>
+                        <option value="business">Business Owner / Merchant</option>
+                        <option value="other">Other / Unemployed</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-policy-term" class="form-label">Preferred Term Life Coverage Duration</label>
+                    <select id="prof-policy-term" class="form-input">
+                      <option value="20">20 Years Coverage (Best under age 35)</option>
+                      <option value="30" selected>30 Years Coverage (Most popular)</option>
+                      <option value="40">40 Years Coverage (Long term protection)</option>
+                      <option value="whole-life">Whole Life Cover (Up to age 85)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="button" class="btn btn-secondary btn-back" data-prev="1">Back</button>
+                  <button type="button" class="btn btn-primary btn-next" data-next="3">Next Step</button>
+                </div>
+              </div>
+
+              <!-- STEP 3: MEDICAL HISTORY & MOTOR VEHICLE DETAILS -->
+              <div class="form-step-container" id="form-step-3">
+                <h3 class="step-heading">Step 3: Medical History & Vehicle Profile</h3>
+                <p class="step-description">Upload health records, identify prior chronic conditions, and input RTO details for motor policies.</p>
+
+                <!-- Medical past reports and prior diagnoses -->
+                <div class="form-inner-section-card">
+                  <h4 class="form-inner-title">Past Medical Reports & Health Profile</h4>
+                  
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="prof-health-status" class="form-label">General Health Status</label>
+                      <select id="prof-health-status" class="form-input" required>
+                        <option value="">Select Status</option>
+                        <option value="excellent">Excellent (No regular meds, active)</option>
+                        <option value="good">Good (Minor conditions controlled)</option>
+                        <option value="fair">Fair (Chronic condition managed)</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="prof-lifestyle" class="form-label">Lifestyle Risk Factor</label>
+                      <select id="prof-lifestyle" class="form-input" required>
+                        <option value="low">Low Risk (Healthy habits, non-hazardous job)</option>
+                        <option value="medium">Medium Risk (Sedentary lifestyle or travel)</option>
+                        <option value="high">High Risk (Extreme sports / hazardous job)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <!-- Past Medical Report file upload simulation -->
+                    <div class="form-group col-6" id="medical-report-upload-container">
+                      <label class="form-label">Upload Past Medical Report (PDF/TXT)</label>
+                      <div class="file-upload-wrapper">
+                        <input type="file" id="prof-medical-file" class="file-upload-input" accept=".pdf,.txt,.doc,.docx">
+                        <div class="file-upload-design-box">
+                          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                          </svg>
+                          <span id="file-upload-label" class="upload-label-text">Select report file...</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Pre-existing checklists -->
+                    <div class="form-group col-6">
+                      <label class="form-label">Select Chronic Diagnoses history (If any)</label>
+                      <div class="medical-checks-grid">
+                        <label class="med-check-lbl">
+                          <input type="checkbox" id="med-cond-cardio" class="med-check-input">
+                          <span>Cardiovascular (Heart)</span>
+                        </label>
+                        <label class="med-check-lbl">
+                          <input type="checkbox" id="med-cond-diab" class="med-check-input">
+                          <span>Diabetes Mellitus</span>
+                        </label>
+                        <label class="med-check-lbl">
+                          <input type="checkbox" id="med-cond-resp" class="med-check-input">
+                          <span>Asthma / Respiratory</span>
+                        </label>
+                        <label class="med-check-lbl">
+                          <input type="checkbox" id="med-cond-hyper" class="med-check-input">
+                          <span>Hypertension (BP)</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vehicle details profiling block (Conditional display via Javascript check) -->
+                <div class="form-inner-section-card" id="profile-vehicle-section">
+                  <h4 class="form-inner-title">Specific Motor Vehicle Profiling</h4>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="prof-vehicle-type" class="form-label">Vehicle Classification Type</label>
+                      <select id="prof-vehicle-type" class="form-input">
+                        <option value="car" selected>Private Car (Four-Wheeler)</option>
+                        <option value="bike">Two-Wheeler (Motorcycle/Scooter)</option>
+                        <option value="commercial">Commercial Transport Cab/Truck</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="prof-vehicle-year" class="form-label">Vehicle Manufacturing Year</label>
+                      <input type="number" id="prof-vehicle-year" class="form-input" placeholder="e.g. 2024" min="2010" max="2027" value="2024">
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="prof-vehicle-rto" class="form-label">Registration RTO Code Location</label>
+                      <input type="text" id="prof-vehicle-rto" class="form-input" placeholder="e.g. MH-12, DL-3C, KA-03" value="MH-12">
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="prof-vehicle-idv" class="form-label">Approximate Declared Vehicle Value / IDV (₹)</label>
+                      <input type="number" id="prof-vehicle-idv" class="form-input" placeholder="e.g. 600000" min="20000" value="500000">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="button" class="btn btn-secondary btn-back" data-prev="2">Back</button>
+                  <button type="submit" id="btn-submit-profile" class="btn btn-primary glow">Analyze & Match Indian Plans</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+
+        <!-- ==================== PLAN RECOMMENDATIONS PANEL ==================== -->
+        <section id="tab-recommendations" class="tab-panel">
+          <div class="recommendations-container">
+            <!-- Filter Options Toolbar -->
+            <div class="filters-bar">
+              <span class="filters-title">Filter by Category:</span>
+              <div class="filter-buttons">
+                <button class="btn btn-sm btn-filter active" data-filter="all">All Suggested</button>
+                <button class="btn btn-sm btn-filter" data-filter="health">Health Insurance</button>
+                <button class="btn btn-sm btn-filter" data-filter="life">Life Insurance</button>
+                <button class="btn btn-sm btn-filter" data-filter="vehicle">Vehicle Insurance</button>
+              </div>
+              <div class="filtered-counter-display">
+                Showing <strong id="visible-recs-count">0</strong> of <strong id="total-recs-count">0</strong> eligible plans
+              </div>
+            </div>
+
+            <!-- Profile Summary Alert Block -->
+            <div class="profile-match-header-box hidden" id="matching-summary-box">
+              <div class="summary-details">
+                <p>Recommendations mapped for: <strong id="summary-name">User</strong> | Age: <strong id="summary-age">30</strong> | Target Budget: <strong id="summary-budget">₹1500</strong></p>
+              </div>
+              <button id="btn-re-profile" class="btn btn-outline btn-xs">Modify Profile Form</button>
+            </div>
+
+            <!-- Grid Container for Recommended Plans -->
+            <div class="plans-grid" id="plans-render-grid">
+              <!-- Placeholder State (Before form completion) -->
+              <div class="grid-placeholder-state" id="recs-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="placeholder-icon">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <h3>No Recommendations Compiled</h3>
+                <p>Complete the User Profiling form to analyze past medical records, vehicle IDVs, and smoker profiles to recommend real Indian plans.</p>
+                <button id="btn-goto-profile-form" class="btn btn-primary btn-sm">Complete Form Now</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== SIDE-BY-SIDE PLAN COMPARE PANEL ==================== -->
+        <section id="tab-compare" class="tab-panel">
+          <div class="compare-layout-container">
+            <div class="compare-instructions-header">
+              <h3>Real Indian Policy Comparison Matrix</h3>
+              <p>Compare premiums, deductibles, waiting periods, and exclusions. Highlight cells dynamically display the lowest rates and highest claims ratios.</p>
+            </div>
+
+            <!-- Compare Selection Controls Bar -->
+            <div class="compare-controls-bar" id="compare-active-bar">
+              <div class="selected-plans-badges" id="selected-compare-badges">
+                <span class="compare-badge-empty">No plans shortlisted. Go to Recommendations and check "Shortlist to Compare".</span>
+              </div>
+              <button id="btn-clear-all-shortlist" class="btn btn-outline btn-sm hidden">Clear Selection</button>
+            </div>
+
+            <!-- Scrollable Comparison Table Wrapper -->
+            <div class="comparison-matrix-wrapper hidden" id="comparison-matrix-table-container">
+              <table class="comparison-matrix-table" id="comparison-table">
+                <thead>
+                  <tr id="compare-table-head-row">
+                    <th class="sticky-col-header">Plan Specifications</th>
+                    <!-- Plan headers injected dynamically -->
+                  </tr>
+                </thead>
+                <tbody id="compare-table-body">
+                  <!-- Rows injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Advisor's Final Conclusion Box -->
+            <div id="comparison-advisor-conclusion-box" class="advisor-conclusion-card hidden">
+              <div class="advisor-conclusion-header">
+                <div class="advisor-avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 16v-4"/>
+                    <path d="M12 8h.01"/>
+                  </svg>
+                </div>
+                <h4>Advisor's Final Policy Recommendation</h4>
+              </div>
+              <div class="advisor-conclusion-body">
+                <p id="compare-advisor-text">Analyzing your shortlisted plan structures against your profile demographics...</p>
+              </div>
+            </div>
+
+            <!-- Empty Matrix Graphic -->
+            <div class="grid-placeholder-state" id="compare-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="placeholder-icon">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <h3>Comparison Matrix Empty</h3>
+              <p>Shortlist policies by clicking "Shortlist" on the matched plans in the Recommendations dashboard.</p>
+              <button id="btn-goto-recs-tab" class="btn btn-primary btn-sm">View Recommendations</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== LIVE OPENROUTER AI FAQ CHAT PANEL ==================== -->
+        <section id="tab-faq" class="tab-panel">
+          <div class="faq-layout-container">
+            <!-- FAQ Assistant Sidebar - Common Clickable Questions -->
+            <div class="faq-suggested-questions-panel">
+              <h4>Frequently Asked Questions</h4>
+              <p class="faq-help-text">Click a query below for immediate guidance, or type any manual question in the chat terminal.</p>
+              <ul class="faq-questions-list" id="faq-preset-queries-list">
+                <!-- Injected dynamically -->
+              </ul>
+            </div>
+
+            <!-- FAQ Virtual Chat Panel -->
+            <div class="faq-chat-panel">
+              <div class="chat-agent-header">
+                <div class="agent-avatar">AI</div>
+                <div class="agent-details">
+                  <span class="agent-name">Live AI Advisor</span>
+                  <span class="agent-status-label">Online | Powered by OpenRouter AI</span>
+                </div>
+              </div>
+
+              <!-- Dialogue Screen -->
+              <div class="chat-messages-container" id="chat-messages-box">
+                <div class="chat-message agent">
+                  <div class="message-bubble">
+                    Welcome to the Insurance Knowledge Center. I am connected directly to advanced AI systems via OpenRouter. I can explain complex IRDAI guidelines, claim settlement details, or tax provisions under Section 80D/80C. Select a preset question or type ANY custom question in the bar below.
+                  </div>
+                  <span class="message-timestamp">Live Automated Advisor</span>
+                </div>
+              </div>
+
+              <!-- Text Input Form Bar -->
+              <form id="chat-input-form" class="chat-input-form-bar" onsubmit="return false;">
+                <input type="text" id="chat-user-textbox" class="chat-text-input" placeholder="Ask anything about insurance e.g., Tax benefits of health policy in India..." autocomplete="off">
+                <button type="submit" id="btn-send-message" class="btn btn-primary">
+                  Send Query
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== EXPORT PLAN REPORT PANEL ==================== -->
+        <section id="tab-report" class="tab-panel">
+          <div class="report-layout-container">
+            
+            <div class="report-export-header-panel">
+              <div class="header-text-info">
+                <h3>Executive Plan Recommendation Report</h3>
+                <p>Generate a formal summary report in Indian Rupees (₹) compiled specifically for your profile. Ready to print to PDF.</p>
+              </div>
+              <button id="btn-trigger-print-report" class="btn btn-primary glow" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                Print Executive PDF
+              </button>
+            </div>
+
+            <!-- Report Layout Block -->
+            <div class="report-sheet-preview-box" id="report-sheet-preview">
+              <!-- Placeholder -->
+              <div class="grid-placeholder-state" id="report-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="placeholder-icon">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <h3>Report Generation Pending</h3>
+                <p>Compile recommendations by filling out the User Profiling form to dynamically produce your report.</p>
+                <button id="btn-goto-profile-for-report" class="btn btn-primary btn-sm">Start Profiling Now</button>
+              </div>
+
+              <!-- Real Report Body -->
+              <div id="report-content-body" class="report-printable-area hidden">
+                <div class="report-header">
+                  <div class="report-corporate-branding">
+                    <span class="corp-title"></span>
+                    <span class="corp-subtitle">AI Insurance Advisory Solutions</span>
+                  </div>
+                  <div class="report-meta-info">
+                    <span class="meta-item">Report Ref: <strong>REF-2026-90432</strong></span>
+                    <span class="meta-item">Date Compiled: <strong class="report-live-date">May 20, 2026</strong></span>
+                  </div>
+                </div>
+
+                <div class="report-divider-line"></div>
+
+                <h1 class="report-main-title">EXECUTIVE ADVISORY & INSURANCE RECOMMENDATION REPORT</h1>
+                
+                <section class="report-section">
+                  <h3 class="section-title">1. Client Profile Summary</h3>
+                  <table class="report-data-table">
+                    <tbody>
+                      <tr>
+                        <td><strong>Client Name:</strong></td>
+                        <td id="rep-name">John Doe</td>
+                        <td><strong>Age:</strong></td>
+                        <td id="rep-age">30 Years</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Declared Health Status:</strong></td>
+                        <td id="rep-health">Good</td>
+                        <td><strong>Dependents count:</strong></td>
+                        <td id="rep-dependents">0</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Annual Income (PA):</strong></td>
+                        <td id="rep-income">₹8,00,000</td>
+                        <td><strong>Monthly Target Budget:</strong></td>
+                        <td id="rep-budget">₹1,500</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Lifestyles / Smokers Status:</strong></td>
+                        <td id="rep-risk">Non-Tobacco User</td>
+                        <td><strong>Primary Advisory Focus:</strong></td>
+                        <td id="rep-goal">Balanced Coverage</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section class="report-section">
+                  <h3 class="section-title">2. Premium Policy Matches</h3>
+                  <p class="section-lead-text">The profiling engine calculated the following optimal Indian policies aligned with client demographics and budgets:</p>
+                  
+                  <div id="report-recommended-plans-list" class="report-plans-vertical-list">
+                    <!-- Recommended policies dynamically rendered -->
+                  </div>
+                </section>
+
+                <section class="report-section">
+                  <h3 class="section-title">3. Critical Terms & Clause Explanations</h3>
+                  <div class="report-terms-grid">
+                    <div class="term-col">
+                      <h5>Deductible & Co-Pay Mechanics</h5>
+                      <p>Shortlisted Indian motor and health policies contain compulsory deductibles (e.g. ₹1,000 in motor) or co-payment limits for elder age brackets. This is the out-of-pocket share paid by you prior to policy payouts.</p>
+                    </div>
+                    <div class="term-col">
+                      <h5>Waiting Period Clauses</h5>
+                      <p>Waiting periods on suggested health coverages (typically 24 to 36 months) apply strictly to pre-existing conditions. Normal accidental events activate immediate coverage on day one.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="report-footer-signature-block">
+                  <div class="signature-line-col">
+                    <div class="sign-line"></div>
+                    <span>Advisory Engine Sign-Off</span>
+                  </div>
+                  <div class="signature-line-col">
+                    <div class="sign-line"></div>
+                    <span>Client Acknowledgment & Date</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== DETAILS DRAWER MODAL ==================== -->
+  <div id="details-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-plan-title" class="modal-plan-title">Plan Name</h3>
+          <p id="modal-plan-subtitle" class="modal-plan-subtitle">Provider Company Name</p>
+        </div>
+        <button id="btn-close-modal" class="btn-close-svg-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="close-icon-svg">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body-content">
+        <div class="modal-info-columns">
+          <div class="modal-info-stat">
+            <span class="lbl">Coverage Limit</span>
+            <span class="val" id="modal-coverage-limit">₹10,00,000</span>
+          </div>
+          <div class="modal-info-stat">
+            <span class="lbl">Monthly Premium</span>
+            <span class="val text-primary" id="modal-premium">₹1,200/mo</span>
+          </div>
+          <div class="modal-info-stat">
+            <span class="lbl">Deductible</span>
+            <span class="val" id="modal-deductible">₹0</span>
+          </div>
+          <div class="modal-info-stat">
+            <span class="lbl">Claim settlement ratio</span>
+            <span class="val" id="modal-claim-ratio">98.4%</span>
+          </div>
+        </div>
+
+        <div class="modal-clause-section">
+          <h4>Waiting Period & Co-Payment</h4>
+          <p class="clause-text-highlight" id="modal-clause-details">36 Months pre-existing waiting period; No Co-Payment applies.</p>
+        </div>
+
+        <div class="modal-lists-flex">
+          <div class="modal-list-box green-tint">
+            <h5>Policy Inclusions & Coverage Benefits</h5>
+            <ul id="modal-inclusions-list" class="modal-data-list">
+              <!-- Injected -->
+            </ul>
+          </div>
+
+          <div class="modal-list-box red-tint">
+            <h5>Policy Exclusions (What is NOT covered)</h5>
+            <ul id="modal-exclusions-list" class="modal-data-list">
+              <!-- Injected -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button id="btn-modal-apply-action" class="btn btn-primary glow">Apply For Plan Now</button>
+        <button id="btn-modal-compare-toggle" class="btn btn-secondary">Shortlist to Compare</button>
+        <button id="btn-modal-close-action" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLY POLICY MODAL ==================== -->
+  <div id="apply-modal" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-plan-title">Direct Policy Application</h3>
+          <p class="modal-plan-subtitle" id="apply-plan-name-label">HDFC Ergo Optima Secure</p>
+        </div>
+        <button id="btn-close-apply-modal" class="btn-close-svg-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="close-icon-svg">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Application Form Body -->
+      <div class="modal-body-content" id="apply-modal-form-body">
+        <p class="apply-modal-lead" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
+          You are applying directly for this policy. Please confirm your details below. The system will transmit these details to the insurer's underwriting system.
+        </p>
+
+        <form id="policy-apply-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="apply-fullname" class="form-label">Full Name</label>
+            <input type="text" id="apply-fullname" class="form-input" style="padding-left:14px;" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6" style="margin-bottom:0;">
+              <label for="apply-email" class="form-label">Email Address</label>
+              <input type="email" id="apply-email" class="form-input" style="padding-left:14px;" required>
+            </div>
+            <div class="form-group col-6" style="margin-bottom:0;">
+              <label for="apply-mobile" class="form-label">10-Digit Mobile</label>
+              <input type="tel" id="apply-mobile" class="form-input" style="padding-left:14px;" pattern="[0-9]{10}" placeholder="e.g. 9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 15px;">
+            <label for="apply-pan" class="form-label">Permanent Account Number (PAN)</label>
+            <input type="text" id="apply-pan" class="form-input" style="padding-left:14px;" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" placeholder="e.g. ABCDE1234F" required>
+          </div>
+        </form>
+
+        <div id="apply-error-banner" class="error-banner hidden">
+          Application verification failed. Please check form parameters.
+        </div>
+      </div>
+
+      <!-- Processing state loader -->
+      <div class="modal-body-content hidden" id="apply-modal-loading-body" style="text-align: center; padding: 50px 30px;">
+        <div class="dual-ring-spinner"></div>
+        <h4 style="margin-top: 24px;" id="apply-loading-text">Verifying details with TPA...</h4>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Processing direct secure policy underwriting protocol.</p>
+      </div>
+
+      <!-- Success state page -->
+      <div class="modal-body-content hidden" id="apply-modal-success-body" style="text-align: center; padding: 50px 30px;">
+        <div class="success-icon-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:36px; height:36px; color: var(--color-success);">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 style="margin-top: 20px; font-weight:700;">Direct Application Submitted!</h3>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px; max-width: 380px; margin-left: auto; margin-right: auto;">
+          Your insurance application ledger has been processed. Insurer will coordinate shortly.
+        </p>
+        <div class="receipt-box" style="margin-top: 24px; padding: 14px; background-color: #F8FAFC; border: 1px dashed var(--border-color); border-radius: var(--radius-sm); font-size:12.5px;">
+          Reference ID: <strong id="apply-ref-label">IN-APP-12345</strong><br>
+          Insurer: <strong id="apply-insurer-label">HDFC Ergo</strong>
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button type="submit" form="policy-apply-form" id="btn-submit-policy-apply" class="btn btn-primary glow">Submit Application</button>
+        <button type="button" id="btn-close-apply-modal-action" class="btn btn-outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Javascript Controllers -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
